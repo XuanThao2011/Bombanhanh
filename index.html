@@ -41,7 +41,7 @@ button{cursor:pointer}button:hover{border-color:var(--ac);color:var(--ac)}
 </head>
 <body>
 <header>
- <div><h1>BOM ban hành</h1><div class="sub">Bản xem trực tuyến · nguồn: XT - TỔNG HỢP BOM, sheet “Bom ban hành” · dữ liệu tại 27/11/2026 · <span class="sw"></span>nền cam nhạt: mã giao hàng (GH)</div></div>
+ <div><h1>BOM ban hành</h1><div class="sub">Bản xem trực tuyến · nguồn: XT - TỔNG HỢP BOM, sheet “Bom ban hành” · dữ liệu tại 27/11/2026 · <span class="sw"></span>nền cam nhạt: dòng có GH là GH, LR tại NM, Mạ kẽm, NK, Nhuộm, Sơn ngoài</div></div>
  <div class="cnt" id="cnt"></div>
 </header>
 <section class="flt">
@@ -77,7 +77,8 @@ const D=P.dict,C={},NAMES=P.cols;for(const k in P.data)C[k]=Int32Array.from(P.da
 const SC=SC0.filter(c=>c in D),N=C['DỰ ÁN'].length,get=(k,i)=>{const c=C[k][i];return c<0?'':D[k][c]};
 const sDP=$('sDP'),sHM=$('sHM'),sCU=$('sCU'),sGH=$('sGH'),sKH=$('sKH'),inp=$('q'),wrap=$('wrap'),head=$('head'),body=$('body'),sizer=$('sizer');
 let cols=[],IDX=[],ND=null,BAND=new Uint8Array(0);
-const GHC=D['GH'].map(v=>String(v).trim().toUpperCase()==='GH');
+const GHSET=new Set(['gh','lr tai nm','ma kem','nk','nhuom','son ngoai']);
+const GHC=D['GH'].map(v=>GHSET.has(norm(v).replace(/\s+/g,' ').trim()));
 function fill(sel,items,all){const cur=sel.value;sel.innerHTML='<option value="">'+all+'</option>'+items.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('');sel.value=items.some(([v])=>String(v)===cur)?cur:''}
 const opts=(k,codes,lab)=>[...codes].map(c=>[c,lab?lab(D[k][c]):D[k][c]]).sort((a,b)=>vi(a[1],b[1]));
 const num=v=>v===''?'':+v;
